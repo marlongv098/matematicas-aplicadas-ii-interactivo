@@ -30,6 +30,8 @@ export default function App() {
   const i = toc.findIndex((t) => t.id === id);
   const page = toc[i];
   const Body = pages[id];
+  const group = id.split('.').slice(0, 2).join('.');
+  const kids = (t) => t.level === 2 && toc.some((c) => c.level === 3 && c.id.startsWith(`${t.id}.`));
   useEffect(() => { document.title = page.num ? `${page.num} ${page.title} · Matemáticas Aplicadas II` : 'Notas Matemáticas Aplicadas II'; }, [page]);
 
   return (
@@ -42,8 +44,8 @@ export default function App() {
       </header>
       <div className="layout">
         <nav className={`toc${open ? ' open' : ''}`} aria-label="Índice del libro">
-          {toc.map((t) => (
-            <a key={t.id} href={`#/${t.id}`} data-level={t.level} aria-current={t.id === id ? 'page' : undefined}><b>{t.num}</b><span>{t.title}</span></a>
+          {toc.filter((t) => t.level < 3 || t.id.startsWith(`${group}.`)).map((t) => (
+            <a key={t.id} className={kids(t) ? `more${t.id === group ? ' shown' : ''}` : undefined} href={`#/${t.id}`} data-level={t.level} aria-current={t.id === id ? 'page' : undefined}><b>{t.num}</b><span>{t.title}</span></a>
           ))}
           <a className="ext" href={BOOK_URL} target="_blank" rel="noreferrer">Libro base ↗</a>
         </nav>

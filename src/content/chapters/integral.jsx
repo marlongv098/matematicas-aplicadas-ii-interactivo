@@ -29,7 +29,7 @@ Después daremos un giro. En una **ecuación diferencial** el ritmo depende del 
   {index}
 </>);
 
-export const Tfc = () => (<>
+export const Tfc = ({ index }) => (<>
   <Box kind="ask">{r`¿Por qué el problema de medir áreas y el problema de medir pendientes, que parecen no tener relación, son el mismo?`}</Box>
   <Prose>{r`
 ## El área como acumulación
@@ -82,16 +82,6 @@ $$\int_a^bF'(x)\,dx=F(b)-F(a)$$`}</Box>
 Léelo como una frase: *la suma de todos los cambios pequeños es el cambio total*. Por eso el teorema aparece en todas las disciplinas. La integral de un caudal es un volumen, la de una potencia es una energía, la de una tasa de natalidad es un número de nacimientos.
 
 ¿Y la constante $C$ de las antiderivadas? Si sumas una constante a $F$, toda la curva sube, pero la **diferencia** entre dos alturas no cambia. Por eso en la integral definida desaparece.`}</Prose>
-  <Example area="Física, Química" title="La masa de una varilla" ask={r`Una varilla de 4 m tiene densidad $\rho(x)=2+0.6x$ kg/m. Halla su masa total y la función $m(x)$ que da la masa de los primeros $x$ metros. ¿A qué ritmo aumenta $m$ en $x=3$?`}>{r`
-**Acumulación.** La masa hasta $x$ es el área bajo la densidad:
-
-$$m(x)=\int_0^x(2+0.6t)\,dt=2x+0.3x^2$$
-
-**Total.** $m(4)=8+4.8=12.8$ kg.
-
-**Comprobación geométrica.** La región es un trapecio de base $4$ y alturas $2$ y $4.4$. Su área es $4\cdot\frac{2+4.4}{2}=12.8$.
-
-**Ritmo.** Por la primera parte, $m'(3)=\rho(3)=3.8$ kg/m. Es la densidad en ese punto, como esperábamos.`}</Example>
   <Prose>{r`
 ## Dos formas de transformar un área
 
@@ -105,7 +95,9 @@ $$\int_a^b f\big(g(x)\big)g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du$$`}</Box>
   <Example area="Técnica" title={r`Una sustitución para simplificar una raíz`} ask={r`Calcula $\displaystyle\int\frac{x}{\sqrt{x-1}}\,dx$.`}>{r`
 **Qué estorba.** La raíz de una suma. Llamamos $u=x-1$, de modo que $x=u+1$ y $du=dx$. Aquí el factor de estiramiento es $1$: el eje solo se traslada.
 
-$$\int\frac{u+1}{\sqrt u}\,du=\int\left(u^{1/2}+u^{-1/2}\right)du=\tfrac23u^{3/2}+2u^{1/2}+C$$
+$$\int\frac{u+1}{\sqrt u}\,du=\int\left(u^{1/2}+u^{-1/2}\right)du$$
+
+$$=\tfrac23u^{3/2}+2u^{1/2}+C$$
 
 **Volver a $x$:**
 
@@ -114,20 +106,23 @@ $$\tfrac23(x-1)^{3/2}+2\sqrt{x-1}+C$$
 **Verificar.** Al derivar queda $\sqrt{x-1}+\frac{1}{\sqrt{x-1}}=\frac{x}{\sqrt{x-1}}$.`}</Example>
   <Prose>{r`### Por partes: completar un rectángulo`}</Prose>
   <PartsStory />
-  <Example area="Ingeniería en Energía" title="Un pulso que sube y se apaga" ask={r`La potencia de un arranque es $P(t)=t\,e^{-t/2}$ kW, con $t$ en minutos. ¿Cuánta energía se consume en los primeros 4 minutos?`}>{r`
+  <Example area="Técnica" title="El producto de una recta y una exponencial" ask={r`Calcula $\displaystyle\int_0^4t\,e^{-t/2}\,dt$.`}>{r`
 **Elegir.** Conviene que $u$ se simplifique al derivar: $u=t$ y $dv=e^{-t/2}dt$. Entonces $du=dt$ y $v=-2e^{-t/2}$.
 
 $$\int_0^4te^{-t/2}dt=\Big[-2te^{-t/2}\Big]_0^4+2\int_0^4e^{-t/2}dt$$
 
-**Evaluar.** El primer término vale $-8e^{-2}$ y el segundo, $4-4e^{-2}$:
+**Evaluar.** El primer término vale $-8e^{-2}$ y el segundo, $4-4e^{-2}$. El total es $4-12e^{-2}\approx2.376$.
 
-$$E=4-12e^{-2}\approx2.376\ \text{kW·min}\approx0.0396\ \text{kWh}$$
-
-**¿Es razonable?** El máximo de $P$ ocurre en $t=2$ y vale $2e^{-1}\approx0.74$. Un rectángulo de $4\times0.74\approx2.94$ cubre la región, así que $2.38$ es creíble.`}</Example>
+**¿Es razonable?** El máximo de la función ocurre en $t=2$ y vale $2e^{-1}\approx0.74$. Un rectángulo de $4\times0.74\approx2.94$ cubre la región, así que $2.38$ es creíble. En 1.1.2 este número será una energía.`}</Example>
   <Box kind="warn">{r`- En una integral definida por sustitución, cambia también los límites o regresa a $x$ antes de evaluar. No mezcles las dos cosas.
 - La segunda parte exige que la función sea continua en todo el intervalo. Aplicarla a $\int_{-1}^1 x^{-2}dx$ da $-2$, un disparate para una función positiva: en $x=0$ la función no está acotada.`}</Box>
   <Box kind="sum">{r`- El área acumulada crece al ritmo de la altura en el borde.
 - El cambio total es la suma de los cambios pequeños.
 - Sustituir reescala el eje; integrar por partes cambia una región por su complemento en un rectángulo.`}</Box>
+  <Prose>{r`
+## Tres aplicaciones
+
+La segunda parte se lee siempre igual: *integrar un ritmo da un total*. Lo que cambia es qué ritmo se integra y qué cuidado exige cada caso. Cada aplicación tiene su propia sección.`}</Prose>
+  {index}
   <Box kind="next">{r`La segunda parte tiene una condición silenciosa: hay que **encontrar** $F$. Para $e^{-x^2}$, por ejemplo, no existe una fórmula con funciones elementales. El área, sin embargo, está ahí. La siguiente sección aprende a medirla.`}</Box>
 </>);

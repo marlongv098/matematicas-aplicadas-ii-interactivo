@@ -3,9 +3,16 @@ import { renderToString } from 'react-dom/server';
 import { readdirSync, readFileSync } from 'node:fs';
 import katex from 'katex';
 import { pages } from '../src/content/pages.jsx';
+import { exercises } from '../src/content/exercises.js';
+import { cells } from '../src/content/code.js';
 import { toc } from '../src/content/toc.js';
 
 describe('páginas', () => {
+  it('toda sección del índice tiene página', () => expect(toc.filter((t) => !pages[t.id])).toEqual([]));
+  it('cada aplicación tiene ejercicio y código', () => {
+    const leaf = toc.filter((t) => /^(1\.1|1\.3|1\.6|2\.2|2\.4)\.\d/.test(t.id)).map((t) => t.id);
+    expect(leaf.filter((id) => !exercises[id] || !cells[id])).toEqual([]);
+  });
   for (const { id } of toc) {
     it(`${id} se dibuja, sin fórmulas rotas ni marcas sueltas`, () => {
       const Page = pages[id];

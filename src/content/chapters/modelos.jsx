@@ -1,8 +1,8 @@
 import { Prose } from '../../components/Tex.jsx';
 import { Box, Check, Derive, Example, Table } from '../../components/Blocks.jsx';
-import { EulerFigure, LogisticFigure } from '../figures.jsx';
+import { EulerFigure } from '../figures.jsx';
 import { OdeOrderLab } from '../figs/quad.jsx';
-import { EulerJumpStory, StabilityLab, MidSlopeStory, Rk4Story, SolverLab, StepTable, CapStory, SirStory, RelaxLab } from '../figs/ode.jsx';
+import { EulerJumpStory, StabilityLab, MidSlopeStory, Rk4Story, SolverLab, StepTable } from '../figs/ode.jsx';
 
 const r = String.raw;
 
@@ -136,93 +136,4 @@ Nada cambia si $y$ es un vector: posición y velocidad, o susceptibles, infectad
 - RK2 es el punto medio; RK4 es Simpson.
 - Al duplicar los pasos, el error de RK4 se divide por 16.`}</Box>
   <Box kind="next">{r`Ya tenemos la geometría, las fórmulas y la computadora. Es hora de usarlas juntas para describir el mundo.`}</Box>
-</>);
-
-export const Modelos = () => (<>
-  <Box kind="ask">{r`¿Cómo se pasa de una descripción en palabras a una ecuación que predice?`}</Box>
-  <Prose>{r`
-Casi todos los modelos de primer orden nacen de una sola frase:
-
-$$\text{ritmo de cambio}=\text{lo que entra}-\text{lo que sale}$$
-
-Modelar es decidir qué entra, qué sale y de qué depende cada cosa. Después se resuelve, con fórmula o con la computadora, y por último se confronta con la realidad. Si no coincide, se revisan las suposiciones, no el álgebra.
-
-## Volver al equilibrio
-
-Empecemos por la familia más común. La salida es proporcional a la distancia que falta para el equilibrio:
-
-$$y'=\frac{1}{\tau}\,(y_\infty-y)\quad\Rightarrow\quad y=y_\infty+(y_0-y_\infty)\,e^{-t/\tau}$$
-
-Todo el comportamiento está en dos números: hacia **dónde** va, $y_\infty$, y con qué **rapidez**, $\tau$. Cambia de contexto en la figura.`}</Prose>
-  <RelaxLab />
-  <Box kind="geo">{r`La tangente inicial, si se prolonga, alcanza el equilibrio exactamente en $t=\tau$. Es una forma práctica de medir $\tau$ en una gráfica experimental: traza la tangente en el origen y mira dónde corta el nivel final.`}</Box>
-  <Prose>{r`
-## Crecer sin límite, y con él
-
-Si cada individuo se reproduce al mismo ritmo $k$, entonces $N'=kN$ y el crecimiento es exponencial. Con $k$ negativo, la misma ecuación describe la desintegración radiactiva.`}</Prose>
-  <Example area="Química" title="Datar con carbono 14" ask={r`Una muestra conserva el 60 % del carbono 14 que tenía en vida. La semivida es de 5730 años. ¿Qué antigüedad tiene?`}>{r`
-**Constante.** De $\frac12=e^{-5730k}$ sale $k=\frac{\ln2}{5730}\approx1.21\times10^{-4}$ por año.
-
-**Tiempo.** $0.60=e^{-kt}$, luego
-
-$$t=-\frac{\ln0.60}{k}=5730\cdot\frac{\ln(1/0.60)}{\ln2}\approx4223\ \text{años}$$
-
-**¿Es razonable?** Queda más de la mitad, así que ha pasado menos de una semivida. Correcto.`}</Example>
-  <Prose>{r`
-Ninguna población crece exponencialmente para siempre. El modelo **logístico** agrega un freno: el ritmo por individuo baja a medida que se agotan los recursos.
-
-$$P'=r\,P\left(1-\frac PK\right)$$`}</Prose>
-  <CapStory />
-  <Derive title={r`la fórmula logística`} steps={[
-    [r`\frac{dP}{P(1-P/K)}=r\,dt`, r`Es separable. Los equilibrios $P=0$ y $P=K$ se anotan aparte.`],
-    [r`\frac{1}{P(1-P/K)}=\frac1P+\frac{1}{K-P}`, r`Fracciones parciales: el área se parte en dos logaritmos.`],
-    [r`\ln\frac{P}{K-P}=rt+C`, r`El cociente entre lo ocupado y lo que queda libre crece exponencialmente.`],
-    [r`P(t)=\frac{K}{1+A\,e^{-rt}},\qquad A=\frac{K-P_0}{P_0}`, r`Se despeja $P$ y se usa la condición inicial.`],
-  ]} />
-  <Example area="Biología" title="El momento de máximo crecimiento" ask={r`Con $r=0.4$ por día, $K=500$ y $P_0=20$, ¿cuándo crece más rápido la población, y a qué ritmo?`}>{r`
-**Geometría.** El máximo de la parábola está en $P=K/2=250$. No hace falta derivar la solución.
-
-**Tiempo.** $A=\frac{480}{20}=24$. La condición $P=K/2$ equivale a $Ae^{-rt}=1$:
-
-$$t=\frac{\ln24}{0.4}\approx7.95\ \text{días}$$
-
-**Ritmo.** $\frac{rK}{4}=50$ individuos por día.`}</Example>
-  <Prose>{r`
-## Cosechar sin agotar
-
-Si se extraen $H$ individuos por unidad de tiempo, la ecuación es $P'=rP(1-P/K)-H$. Restar $H$ **baja la parábola**. Al bajar, sus dos cortes con el eje se acercan: el derecho es el equilibrio estable y el izquierdo, un umbral de extinción.
-
-Cuando $H$ llega a la altura de la cima, $\frac{rK}{4}$, los dos cortes se funden. Si la supera, no queda ningún equilibrio y la población se extingue, sin importar cuántos individuos había. En la figura, con $r=0.5$ y $K=500$, ese límite es $62.5$.`}</Prose>
-  <LogisticFigure />
-  <Box kind="warn">{r`Este modelo no avisa con suavidad. Muy cerca del límite el sistema parece saludable, y un pequeño aumento de la cosecha elimina el equilibrio. Este cambio brusco se llama **bifurcación**, y es una lección importante para la gestión de recursos.`}</Box>
-  <Prose>{r`
-## Varias cantidades a la vez: epidemias
-
-Cuando varias cantidades se influyen mutuamente se obtiene un sistema. El modelo SIR no tiene una solución elemental, pero la geometría y RK4 permiten entenderlo por completo.`}</Prose>
-  <SirStory />
-  <Prose>{r`
-El umbral también responde una pregunta de salud pública. Si una fracción suficiente ya es inmune, $S$ empieza por debajo de $\gamma/\beta=1/R_0$ y no hay brote. La fracción crítica es
-
-$$1-\frac{1}{R_0}$$
-
-Con $R_0=2.5$, es el 60 %. El modelo supone que todos se mezclan por igual, algo que no ocurre en la realidad, de modo que el número orienta, pero no sustituye a un estudio epidemiológico.`}</Prose>
-  <Check q={r`En un modelo de balance, ¿qué significa que $y'=0$?`} options={[
-    ['Que no entra ni sale nada', false, r`Puede haber mucho movimiento. En el tanque de salmuera, en equilibrio, entran y salen 10 g/min.`],
-    ['Que lo que entra iguala a lo que sale', true, r`Un equilibrio es un empate entre flujos, no la ausencia de ellos.`],
-    [r`Que $y=0$`, false, r`Es la derivada la que se anula, no la cantidad.`],
-  ]} />
-  <Prose>{r`
-## Un resumen de los modelos`}</Prose>
-  <Table head={['Modelo', 'Ecuación', 'Qué supone', 'Se resuelve']} rows={[
-    ['Exponencial', r`$N'=kN$`, 'cada individuo aporta igual', 'separable'],
-    ['Relajación', r`$y'=\frac1\tau(y_\infty-y)$`, 'retorno proporcional a la distancia', 'separable o lineal'],
-    ['Entrada variable', r`$y'+py=q(t)$`, 'pérdida proporcional y aporte externo', 'lineal'],
-    ['Logístico', r`$P'=rP(1-\frac PK)$`, 'recursos limitados', 'separable'],
-    ['Con cosecha', r`$P'=rP(1-\frac PK)-H$`, 'extracción constante', 'separable o numérico'],
-    ['SIR', r`$I'=\beta SI-\gamma I$`, 'mezcla homogénea', 'numérico'],
-  ]} />
-  <Box kind="sum">{r`- Todo modelo empieza con un balance: entra menos sale.
-- Los equilibrios y su estabilidad suelen decir más que la fórmula.
-- Un modelo es útil mientras sus suposiciones lo sean.`}</Box>
-  <Box kind="next" title="Cierre del capítulo">{r`Empezamos con un velocímetro y un odómetro. Aprendimos a acumular cambios conocidos y, después, a predecir cuando el cambio depende del propio estado. Debajo de todo hay una misma imagen: áreas que se acumulan y pendientes que guían.`}</Box>
 </>);

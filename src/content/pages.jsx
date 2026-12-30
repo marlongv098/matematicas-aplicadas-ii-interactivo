@@ -1,9 +1,11 @@
 import { toc, BOOK_URL } from './toc.js';
 import { Apertura, Tfc } from './chapters/integral.jsx';
 import { Cuadratura, PuntoMedio, Trapecio, Simpson } from './chapters/cuadratura.jsx';
-import { Aplicaciones } from './chapters/aplicaciones.jsx';
+import { Masa, Energia, Movimiento } from './chapters/aplicaciones11.jsx';
+import { Aplicaciones, AreaCurvas, Promedio, Volumenes, TrabajoVar, Probabilidad } from './chapters/aplicaciones.jsx';
+import { Modelos, Enfriamiento, Tanques, Datacion, Logistico, Epidemias } from './chapters/aplicaciones16.jsx';
 import { Edo, Separables, Lineal } from './chapters/edo.jsx';
-import { NumericoEdo, Euler, RungeKutta, Modelos } from './chapters/modelos.jsx';
+import { NumericoEdo, Euler, RungeKutta } from './chapters/modelos.jsx';
 import { AperturaVec, Vectores, AplicacionesVec, Fuerzas, Trabajo, Similitud, Mezclas } from './chapters/vectores.jsx';
 import { Matrices, AplicacionesMat, Sistemas, Grafos, Markov, Transformaciones, Poblaciones, Ajuste } from './chapters/matrices.jsx';
 
@@ -31,19 +33,32 @@ export const pages = {
   </>),
 
   1: () => <Apertura index={<Index prefix="1." />} />,
-  '1.1': Tfc,
+  '1.1': () => <Tfc index={<Index prefix="1.1." />} />,
+  '1.1.1': Masa,
+  '1.1.2': Energia,
+  '1.1.3': Movimiento,
   '1.2': Cuadratura,
   '1.2.1': PuntoMedio,
   '1.2.2': Trapecio,
   '1.2.3': Simpson,
-  '1.3': Aplicaciones,
+  '1.3': () => <Aplicaciones index={<Index prefix="1.3." />} />,
+  '1.3.1': AreaCurvas,
+  '1.3.2': Promedio,
+  '1.3.3': Volumenes,
+  '1.3.4': TrabajoVar,
+  '1.3.5': Probabilidad,
   '1.4': Edo,
   '1.4.1': Separables,
   '1.4.2': Lineal,
   '1.5': () => <NumericoEdo index={<Index prefix="1.5." />} />,
   '1.5.1': Euler,
   '1.5.2': RungeKutta,
-  '1.6': Modelos,
+  '1.6': () => <Modelos index={<Index prefix="1.6." />} />,
+  '1.6.1': Enfriamiento,
+  '1.6.2': Tanques,
+  '1.6.3': Datacion,
+  '1.6.4': Logistico,
+  '1.6.5': Epidemias,
 
   2: () => <AperturaVec index={<Index prefix="2." />} />,
   '2.1': Vectores,

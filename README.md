@@ -31,8 +31,8 @@ Dirección: https://marlongv098.github.io/matematicas-aplicadas-ii-interactivo/
 | Índice | `src/content/toc.js` |
 | Teoría (texto) | `src/content/chapters/` |
 | Figuras | `src/content/figs/` y `src/content/figures.jsx` |
-| Ejercicios | `src/content/exercises.js` (cap. 1) y `exercises2.js` (cap. 2) |
-| Código y retos | `src/content/code.js` (cap. 1) y `code2.js` (cap. 2) |
+| Ejercicios | `src/content/exercises.js` y `exercises1b.js` (cap. 1) y `exercises2.js` (cap. 2) |
+| Código y retos | `src/content/code.js` y `code1b.js` (cap. 1) y `code2.js` (cap. 2) |
 | Colores y diseño | `src/styles.css` |
 
 ## Antes de publicar

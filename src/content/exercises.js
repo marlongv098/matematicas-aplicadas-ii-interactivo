@@ -1,5 +1,6 @@
 // Ejercicios dinámicos. Cada `make(r)` genera datos, respuesta, pasos y una
 // verificación numérica independiente (`check`) que usan las pruebas.
+import { masa, distancia, resorte, bombeo, vidaUtil, datacion, logistico, cosecha, umbral } from './exercises1b.js';
 import { exercises2 } from './exercises2.js';
 import { midpoint, trapezoid, simpson, solve, eulerStep, rk4Step } from '../lib/numeric.js';
 
@@ -9,22 +10,6 @@ const ode = (f, y0, tf) => solve(rk4Step, f, 0, y0, tf, 4000).at(-1)[1];
 
 export const exercises = {
   '1.1': [
-    {
-      id: 'energia-solar', area: 'Ingeniería en Energía', title: 'Energía de un panel solar',
-      make(r) {
-        const P = r.int(3, 8), T = r.pick([8, 10, 12]);
-        const t1 = r.int(1, 3), t2 = t1 + r.int(3, 5);
-        const f = (t) => P * Math.sin((Math.PI * t) / T);
-        const F = (t) => -((P * T) / Math.PI) * Math.cos((Math.PI * t) / T);
-        return {
-          q: `La potencia de un panel es $P(t)=${P}\\sin(\\pi t/${T})$ kW, con $t$ en horas desde el amanecer. Calcula la energía generada entre $t=${t1}$ y $t=${t2}$.`,
-          answer: F(t2) - F(t1), unit: 'kWh',
-          hint: 'La energía es la integral de la potencia.',
-          steps: [`$E=\\int_{${t1}}^{${t2}} ${P}\\sin(\\pi t/${T})\\,dt$`, `$E=\\left[-\\dfrac{${P * T}}{\\pi}\\cos(\\pi t/${T})\\right]_{${t1}}^{${t2}}$`, `$E\\approx ${f4(F(t2) - F(t1))}$ kWh`],
-          check: () => ref(f, t1, t2),
-        };
-      },
-    },
     {
       id: 'descarga', area: 'Ingeniería de Sistemas', title: 'Datos transferidos',
       make(r) {
@@ -87,51 +72,6 @@ export const exercises = {
       },
     },
   ],
-  '1.3': [
-    {
-      id: 'ahorro', area: 'Ingeniería Industrial', title: 'Ahorro acumulado (área entre curvas)',
-      make(r) {
-        const c = r.int(8, 15), m = r.int(1, 2), T = r.int(3, 6);
-        const d = c + m * T;
-        return {
-          q: `El costo por mes del proceso actual es $C_1(t)=${d}$ y el del nuevo es $C_2(t)=${c}+${m}t$ (millones). Calcula el ahorro acumulado hasta que ambos se igualan.`,
-          answer: (m * T * T) / 2, unit: 'millones',
-          hint: 'Primero halla el cruce de las curvas.',
-          steps: [`Cruce: $${d}=${c}+${m}t\\Rightarrow t=${T}$`, `$A=\\int_0^{${T}}(${m * T}-${m}t)\\,dt=${f4((m * T * T) / 2)}$`],
-          check: () => ref((t) => d - (c + m * t), 0, T),
-        };
-      },
-    },
-    {
-      id: 'promedio', area: 'Ingeniería en Energía', title: 'Demanda promedio',
-      make(r) {
-        const B = r.int(40, 80), A = r.int(10, 30);
-        const f = (t) => B + A * Math.sin((Math.PI * t) / 12);
-        const v = B + (2 * A) / Math.PI;
-        return {
-          q: `La demanda es $D(t)=${B}+${A}\\sin(\\pi t/12)$ MW. Calcula la demanda promedio en $[0,12]$ h.`,
-          answer: v, unit: 'MW', tol: 0.005,
-          hint: '$\\bar f=\\frac{1}{b-a}\\int_a^b f$',
-          steps: [`$\\bar D=\\dfrac{1}{12}\\int_0^{12}D(t)\\,dt$`, `$\\bar D=${B}+\\dfrac{${2 * A}}{\\pi}\\approx ${f4(v)}$ MW`],
-          check: () => ref(f, 0, 12) / 12,
-        };
-      },
-    },
-    {
-      id: 'volumen', area: 'Ingeniería Química', title: 'Volumen de un tanque de revolución',
-      make(r) {
-        const k = r.int(1, 3), H = r.int(2, 5);
-        const v = (Math.PI * k * k * H * H) / 2;
-        return {
-          q: `Un tanque se genera al rotar $r(x)=${k}\\sqrt{x}$ (m) alrededor del eje $x$, $0\\le x\\le ${H}$. Calcula su volumen.`,
-          answer: v, unit: 'm³',
-          hint: 'Método de discos.',
-          steps: [`$V=\\pi\\int_0^{${H}} r(x)^2dx=\\pi\\int_0^{${H}}${k * k}x\\,dx$`, `$V\\approx ${f4(v)}$ m³`],
-          check: () => ref((x) => Math.PI * k * k * x, 0, H),
-        };
-      },
-    },
-  ],
   '1.4.1': [
     {
       id: 'reaccion', area: 'Ingeniería Química', title: 'Reacción de segundo orden',
@@ -147,33 +87,19 @@ export const exercises = {
         };
       },
     },
-    {
-      id: 'enfriamiento', area: 'Ingeniería de Sistemas', title: 'Enfriamiento de un procesador',
-      make(r) {
-        const T0 = r.int(70, 95), Ta = r.int(18, 28), k = r.pick([0.2, 0.3, 0.4]), t = r.int(3, 10);
-        const v = Ta + (T0 - Ta) * Math.exp(-k * t);
-        return {
-          q: `Al quedar en reposo, un procesador cumple $T'=-${k}(T-${Ta})$, $T(0)=${T0}$ °C ($t$ en min). ¿Qué temperatura tiene a los $${t}$ min?`,
-          answer: v, unit: '°C', tol: 0.005,
-          hint: 'Ley de enfriamiento de Newton.',
-          steps: [`$\\int\\dfrac{dT}{T-${Ta}}=-\\int ${k}\\,dt$`, `$T(t)=${Ta}+${T0 - Ta}e^{-${k}t}$`, `$T(${t})\\approx ${f4(v)}$ °C`],
-          check: () => ode((s, T) => -k * (T - Ta), T0, t),
-        };
-      },
-    },
   ],
   '1.4.2': [
     {
-      id: 'mezcla', area: 'Ingeniería Química', title: 'Tanque de mezcla',
+      id: 'inventario', area: 'Ingeniería Industrial', title: 'Inventario con reposición',
       make(r) {
-        const V = r.pick([100, 200]), q = r.pick([4, 5, 10]), c = r.int(1, 3), t = r.int(10, 40);
-        const v = c * V * (1 - Math.exp((-q * t) / V));
+        const R = r.int(20, 50), k = r.pick([0.1, 0.2]), I0 = r.int(20, 60), t = r.int(3, 10);
+        const v = R / k + (I0 - R / k) * Math.exp(-k * t);
         return {
-          q: `Un tanque con $${V}$ L de agua pura recibe salmuera de $${c}$ g/L a $${q}$ L/min y sale mezcla al mismo caudal. Halla la sal a los $${t}$ min.`,
-          answer: v, unit: 'g', tol: 0.005,
-          hint: `$x'+\\dfrac{${q}}{${V}}x=${c * q}$`,
-          steps: [`Factor integrante: $\\mu=e^{${f4(q / V)}t}$`, `$(\\mu x)'=${c * q}\\mu\\Rightarrow x(t)=${c * V}\\left(1-e^{-${f4(q / V)}t}\\right)$`, `$x(${t})\\approx ${f4(v)}$ g`],
-          check: () => ode((s, x) => c * q - (q / V) * x, 0, t),
+          q: `Entran $${R}$ unidades/día y sale una fracción $${k}$ del inventario por día. Con $I(0)=${I0}$, halla $I(${t})$.`,
+          answer: v, unit: 'unidades', tol: 0.005,
+          hint: `$I'=${R}-${k}I$`,
+          steps: [`Equilibrio: $I^*=${f4(R / k)}$`, `$I(t)=${f4(R / k)}+(${I0}-${f4(R / k)})e^{-${k}t}$`, `$I(${t})\\approx ${f4(v)}$`],
+          check: () => ode((s, I) => R - k * I, I0, t),
         };
       },
     },
@@ -213,7 +139,111 @@ export const exercises = {
       },
     },
   ],
-  '1.6': [
+  '1.1.1': [masa],
+  '1.1.2': [
+    {
+      id: 'energia-solar', area: 'Ingeniería en Energía', title: 'Energía de un panel solar',
+      make(r) {
+        const P = r.int(3, 8), T = r.pick([8, 10, 12]);
+        const t1 = r.int(1, 3), t2 = t1 + r.int(3, 5);
+        const f = (t) => P * Math.sin((Math.PI * t) / T);
+        const F = (t) => -((P * T) / Math.PI) * Math.cos((Math.PI * t) / T);
+        return {
+          q: `La potencia de un panel es $P(t)=${P}\\sin(\\pi t/${T})$ kW, con $t$ en horas desde el amanecer. Calcula la energía generada entre $t=${t1}$ y $t=${t2}$.`,
+          answer: F(t2) - F(t1), unit: 'kWh',
+          hint: 'La energía es la integral de la potencia.',
+          steps: [`$E=\\int_{${t1}}^{${t2}} ${P}\\sin(\\pi t/${T})\\,dt$`, `$E=\\left[-\\dfrac{${P * T}}{\\pi}\\cos(\\pi t/${T})\\right]_{${t1}}^{${t2}}$`, `$E\\approx ${f4(F(t2) - F(t1))}$ kWh`],
+          check: () => ref(f, t1, t2),
+        };
+      },
+    },
+  ],
+  '1.1.3': [distancia],
+  '1.3.1': [
+    {
+      id: 'ahorro', area: 'Ingeniería Industrial', title: 'Ahorro acumulado (área entre curvas)',
+      make(r) {
+        const c = r.int(8, 15), m = r.int(1, 2), T = r.int(3, 6);
+        const d = c + m * T;
+        return {
+          q: `El costo por mes del proceso actual es $C_1(t)=${d}$ y el del nuevo es $C_2(t)=${c}+${m}t$ (millones). Calcula el ahorro acumulado hasta que ambos se igualan.`,
+          answer: (m * T * T) / 2, unit: 'millones',
+          hint: 'Primero halla el cruce de las curvas.',
+          steps: [`Cruce: $${d}=${c}+${m}t\\Rightarrow t=${T}$`, `$A=\\int_0^{${T}}(${m * T}-${m}t)\\,dt=${f4((m * T * T) / 2)}$`],
+          check: () => ref((t) => d - (c + m * t), 0, T),
+        };
+      },
+    },
+  ],
+  '1.3.2': [
+    {
+      id: 'promedio', area: 'Ingeniería en Energía', title: 'Demanda promedio',
+      make(r) {
+        const B = r.int(40, 80), A = r.int(10, 30);
+        const f = (t) => B + A * Math.sin((Math.PI * t) / 12);
+        const v = B + (2 * A) / Math.PI;
+        return {
+          q: `La demanda es $D(t)=${B}+${A}\\sin(\\pi t/12)$ MW. Calcula la demanda promedio en $[0,12]$ h.`,
+          answer: v, unit: 'MW', tol: 0.005,
+          hint: '$\\bar f=\\frac{1}{b-a}\\int_a^b f$',
+          steps: [`$\\bar D=\\dfrac{1}{12}\\int_0^{12}D(t)\\,dt$`, `$\\bar D=${B}+\\dfrac{${2 * A}}{\\pi}\\approx ${f4(v)}$ MW`],
+          check: () => ref(f, 0, 12) / 12,
+        };
+      },
+    },
+  ],
+  '1.3.3': [
+    {
+      id: 'volumen', area: 'Ingeniería Química', title: 'Volumen de un tanque de revolución',
+      make(r) {
+        const k = r.int(1, 3), H = r.int(2, 5);
+        const v = (Math.PI * k * k * H * H) / 2;
+        return {
+          q: `Un tanque se genera al rotar $r(x)=${k}\\sqrt{x}$ (m) alrededor del eje $x$, $0\\le x\\le ${H}$. Calcula su volumen.`,
+          answer: v, unit: 'm³',
+          hint: 'Método de discos.',
+          steps: [`$V=\\pi\\int_0^{${H}} r(x)^2dx=\\pi\\int_0^{${H}}${k * k}x\\,dx$`, `$V\\approx ${f4(v)}$ m³`],
+          check: () => ref((x) => Math.PI * k * k * x, 0, H),
+        };
+      },
+    },
+  ],
+  '1.3.4': [resorte, bombeo],
+  '1.3.5': [vidaUtil],
+  '1.6.1': [
+    {
+      id: 'enfriamiento', area: 'Ingeniería de Sistemas', title: 'Enfriamiento de un procesador',
+      make(r) {
+        const T0 = r.int(70, 95), Ta = r.int(18, 28), k = r.pick([0.2, 0.3, 0.4]), t = r.int(3, 10);
+        const v = Ta + (T0 - Ta) * Math.exp(-k * t);
+        return {
+          q: `Al quedar en reposo, un procesador cumple $T'=-${k}(T-${Ta})$, $T(0)=${T0}$ °C ($t$ en min). ¿Qué temperatura tiene a los $${t}$ min?`,
+          answer: v, unit: '°C', tol: 0.005,
+          hint: 'Ley de enfriamiento de Newton.',
+          steps: [`$\\int\\dfrac{dT}{T-${Ta}}=-\\int ${k}\\,dt$`, `$T(t)=${Ta}+${T0 - Ta}e^{-${k}t}$`, `$T(${t})\\approx ${f4(v)}$ °C`],
+          check: () => ode((s, T) => -k * (T - Ta), T0, t),
+        };
+      },
+    },
+  ],
+  '1.6.2': [
+    {
+      id: 'mezcla', area: 'Ingeniería Química', title: 'Tanque de mezcla',
+      make(r) {
+        const V = r.pick([100, 200]), q = r.pick([4, 5, 10]), c = r.int(1, 3), t = r.int(10, 40);
+        const v = c * V * (1 - Math.exp((-q * t) / V));
+        return {
+          q: `Un tanque con $${V}$ L de agua pura recibe salmuera de $${c}$ g/L a $${q}$ L/min y sale mezcla al mismo caudal. Halla la sal a los $${t}$ min.`,
+          answer: v, unit: 'g', tol: 0.005,
+          hint: `$x'+\\dfrac{${q}}{${V}}x=${c * q}$`,
+          steps: [`Factor integrante: $\\mu=e^{${f4(q / V)}t}$`, `$(\\mu x)'=${c * q}\\mu\\Rightarrow x(t)=${c * V}\\left(1-e^{-${f4(q / V)}t}\\right)$`, `$x(${t})\\approx ${f4(v)}$ g`],
+          check: () => ode((s, x) => c * q - (q / V) * x, 0, t),
+        };
+      },
+    },
+  ],
+  '1.6.3': [
+    datacion,
     {
       id: 'duplicacion', area: 'Biología', title: 'Tiempo de duplicación',
       make(r) {
@@ -227,20 +257,8 @@ export const exercises = {
         };
       },
     },
-    {
-      id: 'inventario', area: 'Ingeniería Industrial', title: 'Inventario con reposición',
-      make(r) {
-        const R = r.int(20, 50), k = r.pick([0.1, 0.2]), I0 = r.int(20, 60), t = r.int(3, 10);
-        const v = R / k + (I0 - R / k) * Math.exp(-k * t);
-        return {
-          q: `Entran $${R}$ unidades/día y sale una fracción $${k}$ del inventario por día. Con $I(0)=${I0}$, halla $I(${t})$.`,
-          answer: v, unit: 'unidades', tol: 0.005,
-          hint: `$I'=${R}-${k}I$`,
-          steps: [`Equilibrio: $I^*=${f4(R / k)}$`, `$I(t)=${f4(R / k)}+(${I0}-${f4(R / k)})e^{-${k}t}$`, `$I(${t})\\approx ${f4(v)}$`],
-          check: () => ode((s, I) => R - k * I, I0, t),
-        };
-      },
-    },
   ],
+  '1.6.4': [logistico, cosecha],
+  '1.6.5': [umbral],
   ...exercises2,
 };

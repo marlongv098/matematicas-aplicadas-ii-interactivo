@@ -1,3 +1,4 @@
+import { cells1b } from './code1b.js';
 import { cells2, challenges2 } from './code2.js';
 // Celdas de Python ejecutables y retos de programación por sección.
 export const cells = {
@@ -76,7 +77,7 @@ g = lambda x: np.exp(-x**2/2)/np.sqrt(2*np.pi)   # normal estándar
 for n in [2, 4, 8, 16]:
     print(f"n={n:2d}  P(-1<Z<1) ≈ {simpson(g, -1, 1, n):.8f}")`,
 
-  '1.3': `import numpy as np
+  '1.3.1': `import numpy as np
 import matplotlib.pyplot as plt
 
 oferta  = lambda q: 10 + 0.5*q
@@ -102,7 +103,7 @@ plt.figure(figsize=(7, 3.6))
 plt.quiver(T, Y, 1/N, M/N, angles="xy")
 plt.xlabel("t"); plt.ylabel("y"); plt.show()`,
 
-  '1.4.1': `import numpy as np
+  '1.6.1': `import numpy as np
 import matplotlib.pyplot as plt
 
 k, Ta = 0.3, 22
@@ -111,7 +112,7 @@ for T0 in [90, 60, 10]:
     plt.plot(t, Ta + (T0 - Ta)*np.exp(-k*t), label=f"T0 = {T0}")
 plt.axhline(Ta, ls="--", c="gray"); plt.legend(); plt.xlabel("min"); plt.ylabel("°C"); plt.show()`,
 
-  '1.4.2': `import numpy as np
+  '1.6.2': `import numpy as np
 import matplotlib.pyplot as plt
 
 V, q = 100, 5                                  # litros, L/min
@@ -186,7 +187,7 @@ plt.figure(figsize=(7, 3.2))
 plt.plot(t, u); plt.legend(["S", "I", "R"]); plt.xlabel("días"); plt.show()
 print(f"Pico de infectados: {u[:,1].max():.3f}")`,
 
-  '1.6': `import numpy as np
+  '1.6.4': `import numpy as np
 import matplotlib.pyplot as plt
 
 r, K, P0 = 0.4, 500, 20
@@ -196,6 +197,7 @@ for E in [0, 0.1, 0.2, 0.3]:             # cosecha proporcional: se extrae E*P
     re = r - E; Ke = K*re/r
     plt.plot(t, Ke/(1 + (Ke/P0 - 1)*np.exp(-re*t)), label=f"E={E}")
 plt.legend(); plt.xlabel("t"); plt.ylabel("población"); plt.show()`,
+  ...cells1b,
   ...cells2,
 };
 
@@ -282,7 +284,7 @@ def hasta_tolerancia(f, a, b, tol):
             return actual
         anterior = actual`,
   },
-  '1.3': {
+  '1.3.2': {
     title: 'Valor promedio',
     prompt: 'Implementa `promedio(f, a, b)` usando una regla numérica con muchos subintervalos.',
     starter: `import numpy as np

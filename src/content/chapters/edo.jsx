@@ -1,6 +1,6 @@
 import { Prose } from '../../components/Tex.jsx';
 import { Box, Check, Derive, Example, Table } from '../../components/Blocks.jsx';
-import { CoolingFigure, LinearFigure } from '../figures.jsx';
+import { LinearFigure } from '../figures.jsx';
 import { SlopeStory, PhaseStory, EqualAreasStory, HalvingLab, DecompStory, MuStory } from '../figs/ode.jsx';
 
 const r = String.raw;
@@ -85,31 +85,16 @@ $$\int\frac{dy}{y}=-\int k\,dt\;\Rightarrow\;\ln|y|=-kt+C\;\Rightarrow\;y=y_0e^{
 
 Su rasgo geométrico es notable: en tiempos iguales pierde **proporciones** iguales. Por eso existe una *semivida* que no depende de la cantidad inicial.`}</Prose>
   <HalvingLab />
-  <Example area="Ingeniería de Sistemas" title="Enfriar un procesador" ask={r`Un procesador a 90 °C se apaga en una sala a 22 °C. Se enfría según $T'=-0.3\,(T-22)$, con $t$ en minutos. Halla $T(t)$ y el momento en que llega a 40 °C.`}>{r`
-**Leer la ecuación.** El ritmo depende de la *diferencia* con el ambiente. El equilibrio es $T=22$, y es estable.
+  <Example area="Técnica" title="Una ecuación separable, paso a paso" ask={r`Resuelve $y'=\dfrac{t}{y}$ con $y(0)=2$.`}>{r`
+**Separar.** $y\,dy=t\,dt$. No hay equilibrios que anotar, porque $1/y$ nunca es cero.
 
-**Separar.**
+**Integrar** desde la condición inicial:
 
-$$\int_{90}^{T}\frac{du}{u-22}=-0.3\int_0^tds\;\Rightarrow\;\ln\frac{T-22}{68}=-0.3t$$
+$$\int_2^{y}u\,du=\int_0^ts\,ds\;\Rightarrow\;\frac{y^2-4}{2}=\frac{t^2}{2}$$
 
-**Despejar.**
+**Despejar.** $y^2=t^2+4$, y como $y(0)=2$ es positivo, $y=\sqrt{t^2+4}$. La condición inicial también decide el signo de la raíz.
 
-$$T(t)=22+68e^{-0.3t}$$
-
-**Tiempo.** Con $T=40$, $e^{-0.3t}=\frac{18}{68}$, y $t=\frac{\ln(68/18)}{0.3}\approx4.43$ min.
-
-**Revisar.** $T(0)=90$, y cuando $t\to\infty$, $T\to22$. Ambas cosas coinciden con el dibujo de abajo.`}</Example>
-  <CoolingFigure />
-  <Example area="Ingeniería Química" title="El vaciado de un tanque" ask={r`Un tanque pierde agua por un orificio en el fondo. Según Torricelli, el nivel cumple $h'=-0.2\sqrt h$ (m, min), con $h(0)=4$. ¿Cuándo se vacía?`}>{r`
-**Separar.** $h^{-1/2}\,dh=-0.2\,dt$. Al integrar desde $4$:
-
-$$2\sqrt h-4=-0.2t\;\Rightarrow\;h(t)=(2-0.1t)^2$$
-
-**Vaciado.** $h=0$ en $t=20$ min. Después, $h=0$: la fórmula deja de valer, porque la parábola volvería a subir y el agua no regresa.
-
-**Comparar.** A diferencia del decaimiento exponencial, que nunca llega a cero, este proceso termina en un tiempo finito.
-
-**Una sutileza.** Si encuentras el tanque vacío, no puedes saber cuándo se vació: muchas historias terminan ahí. En $h=0$ la derivada de $\sqrt h$ es infinita, el teorema de unicidad no se aplica, y las curvas pueden juntarse.`}</Example>
+**Geometría.** Las curvas $y^2-t^2=C$ son hipérbolas. Al crecer $t$, la solución se acerca a la recta $y=t$, donde la pendiente $t/y$ vale 1.`}</Example>
   <Check q={r`¿Cuál de estas ecuaciones **no** es separable?`} options={[
     [r`$y'=ty+t$`, false, r`Sí lo es: $t(y+1)$. A veces hay que factorizar primero.`],
     [r`$y'=t+y$`, true, r`Una suma no se puede escribir como producto de una función de $t$ por una de $y$. Es lineal, y se resuelve en la sección siguiente.`],
@@ -118,6 +103,8 @@ $$2\sqrt h-4=-0.2t\;\Rightarrow\;h(t)=(2-0.1t)^2$$
   <Box kind="sum">{r`- Separar es igualar un área medida en $y$ con un área medida en $t$.
 - Anota los equilibrios antes de dividir.
 - Usa la condición inicial como límite de integración y evitarás la constante $C$.`}</Box>
+  <Prose>{r`
+Encontrarás esta técnica en uso en el enfriamiento (1.6.1), el vaciado de tanques (1.6.2), la datación (1.6.3) y el crecimiento logístico (1.6.4).`}</Prose>
   <Box kind="next">{r`$y'=t+y$ no se deja separar: el tiempo y el estado se **suman**. Es la situación de cualquier sistema que recibe algo del exterior mientras pierde algo por dentro.`}</Box>
 </>);
 
@@ -147,25 +134,6 @@ Queremos una sola integral, pero $y$ aparece mezclada. La idea es multiplicar la
     [r`(\mu y)'=\mu q`, r`La incógnita quedó dentro de una sola derivada.`],
     [r`y=\frac1\mu\left(\int\mu\,q\,dt+C\right)`, r`Se integra y se divide por $\mu$. La $C$, dividida por $\mu$, es la parte homogénea.`],
   ]} />
-  <Example area="Ingeniería Química" title="Salmuera en un tanque" ask={r`Un tanque contiene 100 L de agua pura. Entra salmuera de 2 g/L a 5 L/min y sale mezcla al mismo caudal. Halla la cantidad de sal $x(t)$ y cuándo hay 150 g.`}>{r`
-**Balance.** Cambio = entrada − salida.
-
-- Entra: $2\ \text{g/L}\times5\ \text{L/min}=10$ g/min.
-- Sale: la concentración es $x/100$, así que $\frac{x}{100}\times5=0.05x$ g/min.
-
-$$x'+0.05x=10,\qquad x(0)=0$$
-
-**Factor integrante.** $\mu=e^{0.05t}$:
-
-$$(e^{0.05t}x)'=10e^{0.05t}\;\Rightarrow\;e^{0.05t}x=200e^{0.05t}+C$$
-
-**Condición inicial.** $C=-200$, y
-
-$$x(t)=200\left(1-e^{-0.05t}\right)$$
-
-**Tiempo.** $150=200(1-e^{-0.05t})$ da $t=\frac{\ln4}{0.05}\approx27.7$ min.
-
-**Interpretar.** El límite, $200$ g, corresponde a $2$ g/L en $100$ L: el tanque termina con la concentración de la entrada.`}</Example>
   <Example area="Técnica" title="Con coeficiente variable" ask={r`Resuelve $t\,y'+2y=4t^2$, con $y(1)=2$ y $t>0$.`}>{r`
 **Forma estándar.** Primero hay que dejar $y'$ solo: $y'+\frac2t\,y=4t$. Olvidar este paso es el error más común.
 
@@ -191,5 +159,7 @@ Con una entrada periódica, el sistema responde con la misma frecuencia, pero **
   <Box kind="sum">{r`- Solución = respuesta impuesta por la entrada + memoria del inicio.
 - El factor integrante estira cada vertical hasta que las curvas quedan paralelas.
 - Escribe la forma estándar antes de calcular $\mu$.`}</Box>
+  <Prose>{r`
+La aplicación más directa, las mezclas en un tanque, está en la sección 1.6.2.`}</Prose>
   <Box kind="next">{r`Separables y lineales cubren muchos modelos, pero la mayoría de las ecuaciones reales no son ni lo uno ni lo otro. Aun así, el campo de pendientes siempre está disponible. Vamos a recorrerlo paso a paso.`}</Box>
 </>);
