@@ -1,6 +1,7 @@
 // Ejercicios dinámicos. Cada `make(r)` genera datos, respuesta, pasos y una
 // verificación numérica independiente (`check`) que usan las pruebas.
 import { masa, distancia, resorte, bombeo, vidaUtil, datacion, logistico, cosecha, umbral } from './exercises1b.js';
+import { exercises3 } from './exercises3.js';
 import { exercises2 } from './exercises2.js';
 import { midpoint, trapezoid, simpson, solve, eulerStep, rk4Step } from '../lib/numeric.js';
 
@@ -261,4 +262,5 @@ export const exercises = {
   '1.6.4': [logistico, cosecha],
   '1.6.5': [umbral],
   ...exercises2,
+  ...exercises3,
 };

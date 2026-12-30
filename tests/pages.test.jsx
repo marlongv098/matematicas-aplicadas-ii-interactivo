@@ -10,7 +10,7 @@ import { toc } from '../src/content/toc.js';
 describe('páginas', () => {
   it('toda sección del índice tiene página', () => expect(toc.filter((t) => !pages[t.id])).toEqual([]));
   it('cada aplicación tiene ejercicio y código', () => {
-    const leaf = toc.filter((t) => /^(1\.1|1\.3|1\.6|2\.2|2\.4)\.\d/.test(t.id)).map((t) => t.id);
+    const leaf = toc.filter((t) => /^(1\.1|1\.3|1\.6|2\.2|2\.4|3\.2|3\.4)\.\d/.test(t.id)).map((t) => t.id);
     expect(leaf.filter((id) => !exercises[id] || !cells[id])).toEqual([]);
   });
   for (const { id } of toc) {

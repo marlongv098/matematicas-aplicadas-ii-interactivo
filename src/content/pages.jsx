@@ -8,6 +8,8 @@ import { Edo, Separables, Lineal } from './chapters/edo.jsx';
 import { NumericoEdo, Euler, RungeKutta } from './chapters/modelos.jsx';
 import { AperturaVec, Vectores, AplicacionesVec, Fuerzas, Trabajo, Similitud, Mezclas } from './chapters/vectores.jsx';
 import { Matrices, AplicacionesMat, Sistemas, Grafos, Markov, Transformaciones, Poblaciones, Ajuste } from './chapters/matrices.jsx';
+import { AperturaMulti, Cuadricas, AplicacionesCuad, Antenas, Torres, Elipsoides, Cubiertas, Localizacion } from './chapters/cuadricas.jsx';
+import { Derivadas, AplicacionesDer, Errores, Cadena, Calor, Extremos, Restricciones, Descenso } from './chapters/multivariable.jsx';
 
 const Index = ({ prefix }) => (
   <ul className="mini-index">{toc.filter((t) => t.id.startsWith(prefix) && t.id !== prefix.slice(0, -1)).map((t) => <li key={t.id} data-level={t.level}><a href={`#/${t.id}`}><b>{t.num}</b> {t.title}</a></li>)}</ul>
@@ -75,4 +77,21 @@ export const pages = {
   '2.4.4': Transformaciones,
   '2.4.5': Poblaciones,
   '2.4.6': Ajuste,
+
+  3: () => <AperturaMulti index={<Index prefix="3." />} />,
+  '3.1': Cuadricas,
+  '3.2': () => <AplicacionesCuad index={<Index prefix="3.2." />} />,
+  '3.2.1': Antenas,
+  '3.2.2': Torres,
+  '3.2.3': Elipsoides,
+  '3.2.4': Cubiertas,
+  '3.2.5': Localizacion,
+  '3.3': Derivadas,
+  '3.4': () => <AplicacionesDer index={<Index prefix="3.4." />} />,
+  '3.4.1': Errores,
+  '3.4.2': Cadena,
+  '3.4.3': Calor,
+  '3.4.4': Extremos,
+  '3.4.5': Restricciones,
+  '3.4.6': Descenso,
 };

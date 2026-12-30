@@ -203,3 +203,10 @@ h3{font-size:19px;margin:28px 0 8px}
 @media (max-width:860px){.mat td{padding:3px 6px;min-width:28px;font-size:14px}.mat td button{padding:7px 8px}.mats{gap:8px 12px}.swatches{height:34px}}
 @media (max-width:860px){.story-stage .mats.opt{display:none}.story-stage .controls:has(label:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.story-stage .controls:has(label:nth-child(4)) label{grid-template-columns:54px 1fr}}
 .toc a.more::after{content:'▸';margin-left:auto;color:var(--soft)}.toc a.more.shown::after{content:'▾'}
+
+/* ---- 3D y curvas de nivel ---- */
+.plot.space{touch-action:pan-y;cursor:grab;user-select:none}.plot.space:active{cursor:grabbing}
+.plot .turn{font-size:11.5px;opacity:.75}
+.plot .level{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.75}.plot .level.on{stroke:var(--alt);stroke-width:3;opacity:1}.plot .level.c{stroke:var(--third);stroke-width:2.4;opacity:1}
+.plot .ray{stroke:var(--alt);stroke-width:1.8;fill:none}.plot .ray.in{opacity:.55}
+@media (max-width:860px){.plot .turn{font-size:16px}}

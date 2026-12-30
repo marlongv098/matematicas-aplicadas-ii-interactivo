@@ -1,4 +1,5 @@
 import { cells1b } from './code1b.js';
+import { cells3, challenges3 } from './code3.js';
 import { cells2, challenges2 } from './code2.js';
 // Celdas de Python ejecutables y retos de programación por sección.
 export const cells = {
@@ -199,6 +200,7 @@ for E in [0, 0.1, 0.2, 0.3]:             # cosecha proporcional: se extrae E*P
 plt.legend(); plt.xlabel("t"); plt.ylabel("población"); plt.show()`,
   ...cells1b,
   ...cells2,
+  ...cells3,
 };
 
 export const challenges = {
@@ -338,4 +340,5 @@ assert abs(rk4_paso(lambda t, y: t**3, 0, 0.0, 2.0) - 4) < 1e-12, "Revisa los ti
     return y + h/6*(k1 + 2*k2 + 2*k3 + k4)`,
   },
   ...challenges2,
+  ...challenges3,
 };
