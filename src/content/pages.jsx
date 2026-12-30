@@ -4,6 +4,8 @@ import { Cuadratura, PuntoMedio, Trapecio, Simpson } from './chapters/cuadratura
 import { Aplicaciones } from './chapters/aplicaciones.jsx';
 import { Edo, Separables, Lineal } from './chapters/edo.jsx';
 import { NumericoEdo, Euler, RungeKutta, Modelos } from './chapters/modelos.jsx';
+import { AperturaVec, Vectores, AplicacionesVec, Fuerzas, Trabajo, Similitud, Mezclas } from './chapters/vectores.jsx';
+import { Matrices, AplicacionesMat, Sistemas, Grafos, Markov, Transformaciones, Poblaciones, Ajuste } from './chapters/matrices.jsx';
 
 const Index = ({ prefix }) => (
   <ul className="mini-index">{toc.filter((t) => t.id.startsWith(prefix) && t.id !== prefix.slice(0, -1)).map((t) => <li key={t.id} data-level={t.level}><a href={`#/${t.id}`}><b>{t.num}</b> {t.title}</a></li>)}</ul>
@@ -42,4 +44,20 @@ export const pages = {
   '1.5.1': Euler,
   '1.5.2': RungeKutta,
   '1.6': Modelos,
+
+  2: () => <AperturaVec index={<Index prefix="2." />} />,
+  '2.1': Vectores,
+  '2.2': () => <AplicacionesVec index={<Index prefix="2.2." />} />,
+  '2.2.1': Fuerzas,
+  '2.2.2': Trabajo,
+  '2.2.3': Similitud,
+  '2.2.4': Mezclas,
+  '2.3': Matrices,
+  '2.4': () => <AplicacionesMat index={<Index prefix="2.4." />} />,
+  '2.4.1': Sistemas,
+  '2.4.2': Grafos,
+  '2.4.3': Markov,
+  '2.4.4': Transformaciones,
+  '2.4.5': Poblaciones,
+  '2.4.6': Ajuste,
 };

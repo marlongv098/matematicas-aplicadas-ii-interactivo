@@ -1,3 +1,4 @@
+import { cells2, challenges2 } from './code2.js';
 // Celdas de Python ejecutables y retos de programación por sección.
 export const cells = {
   '1.1': `import numpy as np
@@ -195,6 +196,7 @@ for E in [0, 0.1, 0.2, 0.3]:             # cosecha proporcional: se extrae E*P
     re = r - E; Ke = K*re/r
     plt.plot(t, Ke/(1 + (Ke/P0 - 1)*np.exp(-re*t)), label=f"E={E}")
 plt.legend(); plt.xlabel("t"); plt.ylabel("población"); plt.show()`,
+  ...cells2,
 };
 
 export const challenges = {
@@ -333,4 +335,5 @@ assert abs(rk4_paso(lambda t, y: t**3, 0, 0.0, 2.0) - 4) < 1e-12, "Revisa los ti
     k4 = f(t + h, y + h*k3)
     return y + h/6*(k1 + 2*k2 + 2*k3 + k4)`,
   },
+  ...challenges2,
 };

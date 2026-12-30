@@ -5,7 +5,8 @@ import { useParams } from './useParams.js';
 
 const upTo = (steps, i) => Object.assign({}, ...steps.slice(0, i + 1).map((s) => s.state));
 
-/** Lectura guiada: la figura queda fija y cambia según el párrafo que se está leyendo. */
+/** Lectura guiada: la figura queda fija y cambia según el párrafo que se está leyendo.
+ *  `controls` puede ser una lista o una función de los parámetros, para mostrar solo los que actúan en cada paso. */
 export default function Story({ title, steps, controls, tween, children }) {
   const [params, set, go] = useParams(steps[0].state, tween);
   const [on, setOn] = useState(0);
@@ -35,7 +36,7 @@ export default function Story({ title, steps, controls, tween, children }) {
         </div>
         <div className="story-stage">
           {children(params, set)}
-          <Controls controls={controls} params={params} set={set} />
+          <Controls controls={typeof controls === 'function' ? controls(params) : controls} params={params} set={set} />
         </div>
       </div>
     </figure>

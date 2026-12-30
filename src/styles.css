@@ -170,3 +170,35 @@ h3{font-size:19px;margin:28px 0 8px}
   .top button{white-space:nowrap}
 }
 .tabs button{font-size:13px}
+
+/* ---- vectores y matrices ---- */
+.plot .vec line{stroke:var(--accent);stroke-width:3.2}.plot .vec path{fill:var(--accent)}
+.plot .vec.b line{stroke:var(--alt)}.plot .vec.b path{fill:var(--alt)}
+.plot .vec.c line{stroke:var(--third)}.plot .vec.c path{fill:var(--third)}
+.plot .vec.k line{stroke:var(--soft)}.plot .vec.k path{fill:var(--soft)}
+.plot .vec.thin{opacity:.5}.plot .vec.thin line{stroke-width:2}
+.plot .mesh{fill:none;stroke:var(--accent);stroke-width:1;opacity:.38}
+.plot .mesh.b{stroke:var(--alt)}
+.plot .link{fill:none;stroke:var(--soft);stroke-width:1.8}.plot .link.on{stroke:var(--alt);stroke-width:4}
+.plot .link.b{stroke:var(--alt);stroke-dasharray:7 5}
+.plot .head{fill:var(--soft)}.plot .head.on,.plot .head.b{fill:var(--alt)}
+.plot .node{fill:var(--paper);stroke:var(--accent);stroke-width:2.5}.plot .node.on{fill:var(--area2);stroke:var(--alt)}
+.plot .bar{fill:var(--accent)}.plot .bar.b{fill:var(--alt)}.plot .bar.c{fill:var(--third)}.plot .bar.mute{fill:var(--line)}
+.mats{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:12px 0;overflow-x:auto}
+.mat-wrap{display:flex;align-items:center;gap:8px}
+.mat-name{font:600 15px system-ui,sans-serif}
+.mat{width:auto;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:7px;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+.mat td{border:0;text-align:center;padding:5px 9px;min-width:36px;transition:background .25s}
+.mat th{border:0;text-align:center;padding:2px 7px;font-size:11px}
+.mat td.bar{border-left:1px dashed var(--soft)}
+.mat td.r{background:var(--area)}.mat td.q{background:var(--area2)}.mat td.t{background:var(--area3);font-weight:700}
+.mat td.z{color:var(--soft)}
+.mat td button{border:0;background:none;padding:5px 9px;min-width:32px;font:inherit}
+.mat td:has(button){padding:0}
+.mat td button:hover{background:var(--area3)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;font:14px system-ui,sans-serif}
+.pick>span{min-width:70px;color:var(--soft)}.pick button{padding:5px 11px}
+.swatches{display:flex;height:56px;border-radius:8px;overflow:hidden;margin:8px 0}.swatches span{flex:1}
+.log{font:14px/1.6 system-ui,sans-serif;margin:8px 0;padding-left:20px;max-height:190px;overflow:auto}
+@media (max-width:860px){.mat td{padding:3px 6px;min-width:28px;font-size:14px}.mat td button{padding:7px 8px}.mats{gap:8px 12px}.swatches{height:34px}}
+@media (max-width:860px){.story-stage .mats.opt{display:none}.story-stage .controls:has(label:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.story-stage .controls:has(label:nth-child(4)) label{grid-template-columns:54px 1fr}}

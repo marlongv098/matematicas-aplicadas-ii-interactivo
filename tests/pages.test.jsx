@@ -11,8 +11,8 @@ describe('páginas', () => {
       const Page = pages[id];
       const html = renderToString(<Page />);
       expect(html).not.toContain('katex-error');
-      const visible = html.replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, ' ');
-      expect(visible).not.toMatch(/\$|\*\*|NaN|undefined/);
+      const visible = html.replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<code>.*?<\/code>/g, '').replace(/<[^>]+>/g, ' ');
+      expect(visible).not.toMatch(/\$|\*|NaN|undefined/);
       expect(html).not.toMatch(/d="[^"]*(NaN|Infinity)/);
     });
   }
